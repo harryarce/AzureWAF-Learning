@@ -62,7 +62,7 @@ You should see:
 | App Service Plan | waf-workshop-asp |
 | Web App (x2) | waf-workshop-web1-xxx, waf-workshop-web2-xxx |
 | Front Door Profile | waf-workshop-fd-xxx |
-| Front Door WAF Policy | waf-workshop-fd-waf-policy |
+| Front Door WAF Policy | fdwaf followed by a unique suffix |
 | Traffic Controller (AGC) | waf-workshop-agc |
 | Log Analytics Workspace | waf-workshop-law |
 

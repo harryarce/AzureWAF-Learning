@@ -28,8 +28,7 @@ param(
     [ValidateSet('All', 'SQLi', 'XSS', 'CommandInjection', 'PathTraversal', 'RFI', 'SessionFixation', 'ProtocolViolation', 'Scanner', 'Bot', 'RateLimit', 'Legitimate')]
     [string]$AttackType = 'All',
 
-    [int]$Count = 5,
-    [switch]$Verbose
+    [int]$Count = 5
 )
 
 $TargetUrl = $TargetUrl.TrimEnd('/')
@@ -107,7 +106,7 @@ $attacks = @{
         @{ Path = "/?cmd=;cat /etc/passwd"; Desc = "CMDi: cat passwd" }
         @{ Path = "/?cmd=|ls -la"; Desc = "CMDi: pipe ls" }
         @{ Path = "/?file=;whoami"; Desc = "CMDi: whoami" }
-        @{ Path = "/?q=`$(cat /etc/shadow)`"; Desc = "CMDi: subshell" }
+        @{ Path = '/?q=$(cat /etc/shadow)'; Desc = "CMDi: subshell" }
         @{ Path = "/?input=;ping -c 10 127.0.0.1"; Desc = "CMDi: ping" }
     )
 

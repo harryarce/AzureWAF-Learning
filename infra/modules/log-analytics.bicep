@@ -29,9 +29,13 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
 }
 
 // --- Diagnostic Settings: Application Gateway ---
+resource appgw 'Microsoft.Network/applicationGateways@2024-01-01' existing = {
+  name: last(split(appgwId, '/'))
+}
+
 resource appgwDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   name: 'appgw-waf-diag'
-  scope: resourceId('Microsoft.Network/applicationGateways', last(split(appgwId, '/')))
+  scope: appgw
   properties: {
     workspaceId: logAnalytics.id
     logs: [
@@ -58,9 +62,13 @@ resource appgwDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = 
 }
 
 // --- Diagnostic Settings: Front Door ---
+resource frontDoor 'Microsoft.Cdn/profiles@2024-02-01' existing = {
+  name: last(split(frontDoorId, '/'))
+}
+
 resource fdDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   name: 'fd-waf-diag'
-  scope: resourceId('Microsoft.Cdn/profiles', last(split(frontDoorId, '/')))
+  scope: frontDoor
   properties: {
     workspaceId: logAnalytics.id
     logs: [

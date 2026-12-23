@@ -12,7 +12,7 @@ param backendFqdn1 string
 param backendFqdn2 string
 
 var fdName = '${prefix}-fd-${uniqueString(resourceGroup().id)}'
-var fdWafPolicyName = '${prefix}-fd-waf-policy'
+var fdWafPolicyName = 'fdwaf${uniqueString(resourceGroup().id, prefix)}'
 var endpointName = '${prefix}-endpoint'
 
 // --- Front Door WAF Policy ---

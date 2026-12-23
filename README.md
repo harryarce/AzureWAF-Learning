@@ -11,6 +11,7 @@ Modern, hands-on workshop covering Azure Web Application Firewall from fundament
 - **15 modules** — Zero Trust, WAF Policies, Managed Rules, Bot Protection, Front Door, AGC, Copilot for Security
 - **12 hands-on labs** — Step-by-step with Deploy to Azure buttons
 - **Bicep templates** — One-click infrastructure deployment
+- **[Infrastructure diagram](.github/modernize/assessment/engines/facts/architecture-diagram.md)** — Resources and connections declared by the Bicep templates
 - **Attack simulation scripts** — 50+ OWASP Top 10 payloads
 - **KQL query library** — 20+ reusable queries
 - **WAF Triage Workbooks** — AppGW + Front Door
